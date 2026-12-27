@@ -64,8 +64,8 @@ export const adminConfig: CmsConfig = {
         { name: 'exitTerms', label: 'Cost and notice for leaving', widget: 'string', hint: 'For example: No exit fee. Give 30 days notice.' },
         { name: 'notes', label: 'Good to know', widget: 'text', required: false },
         {
-          name: 'sourceUrl', label: 'Link to the plan', widget: 'string', required: false,
-          pattern: ['^https://.+', 'Paste the full https:// link'], hint: 'Required for real plans.',
+          name: 'sourceUrl', label: 'Link to the plan', widget: 'string',
+          pattern: ['^https://.+', 'Paste the full https:// link'], hint: 'The page on the provider\'s website where you saw this price.',
         },
         {
           name: 'lastChecked', label: 'Price last checked', widget: 'datetime', type: 'date',
