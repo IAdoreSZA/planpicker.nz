@@ -1,0 +1,19 @@
+{
+  "sample": false,
+  "category": "broadband",
+  "provider": "spark",
+  "name": "Fibre Max",
+  "connection": "fibre",
+  "downMbps": 900,
+  "upMbps": 500,
+  "dataCapGb": null,
+  "contractMonths": 0,
+  "monthlyPrice": 120,
+  "promo": null,
+  "setupFee": 0,
+  "modem": null,
+  "exitTerms": "30 days notice",
+  "notes": "",
+  "sourceUrl": "",
+  "lastChecked": "2026-12-27"
+}
