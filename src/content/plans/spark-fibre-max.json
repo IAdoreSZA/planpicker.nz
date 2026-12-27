@@ -1,5 +1,5 @@
 {
-  "sample": false,
+  "sample": true,
   "category": "broadband",
   "provider": "spark",
   "name": "Fibre Max",
