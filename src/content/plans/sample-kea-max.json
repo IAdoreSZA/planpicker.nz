@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-kea",
+  "name": "Max Fibre",
+  "connection": "fibre",
+  "downMbps": 900,
+  "upMbps": 500,
+  "dataCapGb": null,
+  "contractMonths": 12,
+  "monthlyPrice": 115,
+  "promo": {
+    "monthlyPrice": 79,
+    "months": 6
+  },
+  "setupFee": 0,
+  "modem": {
+    "oneOff": 15,
+    "monthly": 0
+  },
+  "exitTerms": "$150 if you leave within 12 months.",
+  "notes": "",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}

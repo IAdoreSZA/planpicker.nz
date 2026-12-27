@@ -1,0 +1,19 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-tui",
+  "name": "Fast Fibre",
+  "connection": "fibre",
+  "downMbps": 900,
+  "upMbps": 500,
+  "dataCapGb": null,
+  "contractMonths": 0,
+  "monthlyPrice": 94,
+  "promo": null,
+  "setupFee": 0,
+  "modem": null,
+  "exitTerms": "No exit fee. Give 30 days notice.",
+  "notes": "You need your own modem.",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}

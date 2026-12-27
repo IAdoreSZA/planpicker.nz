@@ -1,0 +1,18 @@
+---
+import { money, monthlyPrices } from '../lib/cost';
+import type { Priced } from '../lib/cost';
+interface Props { plan: Priced; max: number }
+const { plan, max } = Astro.props;
+const promo = plan.promo;
+const label = promo
+  ? `${money(promo.monthlyPrice)} a month for ${promo.months} months, then ${money(plan.monthlyPrice)}`
+  : `${money(plan.monthlyPrice)} every month`;
+---
+<figure class="steps">
+  <div class="bars" aria-hidden="true">
+    {monthlyPrices(plan, 24).map((price, i) => (
+      <i class:list={{ promo: promo && i < promo.months, after: promo && i >= promo.months }} style={`height:${(price / max) * 100}%`} />
+    ))}
+  </div>
+  <figcaption>{label}</figcaption>
+</figure>

@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import PriceSteps from '../../components/PriceSteps.astro';
+import { breakdown, money, total } from '../../lib/cost';
+import { formatDate, loadPlans, term } from '../../lib/plans';
+import type { Plan } from '../../lib/plans';
+
+export async function getStaticPaths() {
+  return (await loadPlans()).map((plan) => ({ params: { id: plan.id }, props: { plan } }));
+}
+interface Props { plan: Plan }
+const { plan: p } = Astro.props;
+const withModem = p.modem !== null;
+const max = Math.max(p.monthlyPrice, p.promo?.monthlyPrice ?? 0);
+---
+<Base title={`${p.provider.name} ${p.name} | planpicker.nz`} description={`The full cost of ${p.name} from ${p.provider.name} over 12 and 24 months.`}>
+  <article class="wrap detail">
+    <a href="/#plans">Back to all plans</a>
+    <h1>{p.name}</h1>
+    <p class="lead">{p.provider.name}. {p.downMbps} Mbps down, {p.upMbps} Mbps up, {p.dataCapGb ? `${p.dataCapGb} GB of data` : 'unlimited data'}.</p>
+    <PriceSteps plan={p} max={max} />
+    <div class="totals">
+      {[12, 24].map((months) => (
+        <table>
+          <caption>Over {months} months</caption>
+          <tbody>
+            {breakdown(p, months, withModem).map((l) => <tr><th scope="row">{l.label}</th><td>{money(l.amount)}</td></tr>)}
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>{money(total(p, months, withModem))}</td></tr></tfoot>
+        </table>
+      ))}
+    </div>
+    <p>{withModem
+      ? 'These totals include a modem from the provider. The comparison list leaves it out unless you ask for one.'
+      : 'This provider does not supply a modem, so the totals leave out the cost of buying one.'}</p>
+    <h2>Before you sign up</h2>
+    <dl>
+      <dt>Contract</dt><dd>{term(p.contractMonths)}</dd>
+      <dt>Leaving</dt><dd>{p.exitTerms}</dd>
+      {p.notes && <><dt>Good to know</dt><dd>{p.notes}</dd></>}
+      <dt>Price checked</dt><dd>{formatDate(p.lastChecked)}</dd>
+      <dt>Source</dt><dd>{p.sourceUrl ? <a href={p.sourceUrl} rel="noopener">See this plan at {p.provider.name}</a> : 'None. This is a sample plan.'}</dd>
+    </dl>
+  </article>
+</Base>

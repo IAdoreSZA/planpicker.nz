@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-ruru",
+  "name": "Pro Fibre",
+  "connection": "fibre",
+  "downMbps": 900,
+  "upMbps": 500,
+  "dataCapGb": null,
+  "contractMonths": 0,
+  "monthlyPrice": 99,
+  "promo": {
+    "monthlyPrice": 89,
+    "months": 3
+  },
+  "setupFee": 0,
+  "modem": {
+    "oneOff": 120,
+    "monthly": 0
+  },
+  "exitTerms": "No exit fee. Give 30 days notice.",
+  "notes": "",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}

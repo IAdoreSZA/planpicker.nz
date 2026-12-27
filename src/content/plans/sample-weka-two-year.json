@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-weka",
+  "name": "Two Year Fibre",
+  "connection": "fibre",
+  "downMbps": 300,
+  "upMbps": 100,
+  "dataCapGb": null,
+  "contractMonths": 24,
+  "monthlyPrice": 82,
+  "promo": {
+    "monthlyPrice": 62,
+    "months": 12
+  },
+  "setupFee": 0,
+  "modem": {
+    "oneOff": 0,
+    "monthly": 0
+  },
+  "exitTerms": "$250 if you leave within 24 months.",
+  "notes": "",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}

@@ -1,0 +1,25 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-kea",
+  "name": "Everyday Fibre",
+  "connection": "fibre",
+  "downMbps": 300,
+  "upMbps": 100,
+  "dataCapGb": null,
+  "contractMonths": 12,
+  "monthlyPrice": 95,
+  "promo": {
+    "monthlyPrice": 59,
+    "months": 6
+  },
+  "setupFee": 0,
+  "modem": {
+    "oneOff": 15,
+    "monthly": 0
+  },
+  "exitTerms": "$150 if you leave within 12 months.",
+  "notes": "",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}

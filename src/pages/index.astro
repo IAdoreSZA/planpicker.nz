@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PriceSteps from '../components/PriceSteps.astro';
+import { money, total } from '../lib/cost';
+import { loadPlans, term } from '../lib/plans';
+
+const plans = (await loadPlans()).sort(
+  (a, b) => total(a, 24, false) - total(b, 24, false) || a.name.localeCompare(b.name),
+);
+const max = Math.max(...plans.map((p) => Math.max(p.monthlyPrice, p.promo?.monthlyPrice ?? 0)));
+---
+<Base
+  title="Compare NZ broadband by what it really costs | planpicker.nz"
+  description="Compare New Zealand broadband plans by total cost, including the price after the promo ends."
+>
+  <section class="hero">
+    <h1>See what broadband costs after the promo ends</h1>
+    <p>Plans are ordered by the total you'd pay, with setup included. Providers can't pay to move up.</p>
+  </section>
+
+  <section id="plans" class="wrap">
+    <form id="filters">
+      <label>Total cost over
+        <select name="months"><option value="24">24 months</option><option value="12">12 months</option></select>
+      </label>
+      <label>Download speed
+        <select name="speed">
+          <option value="0">Any speed</option>
+          <option value="100">100 Mbps or more</option>
+          <option value="300">300 Mbps or more</option>
+          <option value="900">900 Mbps or more</option>
+        </select>
+      </label>
+      <label class="tick"><input type="checkbox" name="modem" /> I need a modem from the provider</label>
+      <label class="tick"><input type="checkbox" name="open" /> No contract</label>
+    </form>
+    <p id="count" role="status">{plans.length} plans, cheapest first</p>
+
+    <ol id="list">
+      {plans.map((p) => (
+        <li data-plan={JSON.stringify({
+          name: p.name, downMbps: p.downMbps, contractMonths: p.contractMonths,
+          monthlyPrice: p.monthlyPrice, promo: p.promo, setupFee: p.setupFee, modem: p.modem,
+          lastChecked: p.lastChecked,
+        })}>
+          <div class="what">
+            <h2><a href={`/plans/${p.id}`}>{p.name}</a></h2>
+            <p>{p.provider.name}</p>
+            <p>{p.downMbps} / {p.upMbps} Mbps, {p.dataCapGb ? `${p.dataCapGb} GB` : 'unlimited data'}</p>
+            <p>{term(p.contractMonths)}</p>
+            <p class="stale" hidden>Price not checked in over 30 days</p>
+          </div>
+          <PriceSteps plan={p} max={max} />
+          <p class="cost"><b data-total>{money(total(p, 24, false))}</b><span data-period>over 24 months</span></p>
+        </li>
+      ))}
+    </ol>
+    <p id="none" hidden>No plans match. Try a lower speed or untick a filter.</p>
+    <p class="fine">Prices include GST. Availability depends on your address, so check with the provider before you switch.</p>
+  </section>
+</Base>
+
+<script>
+  import { money, total } from '../lib/cost';
+
+  const form = document.querySelector<HTMLFormElement>('#filters')!;
+  const list = document.querySelector('#list')!;
+  const items = [...list.querySelectorAll<HTMLLIElement>('li')].map((el) => ({
+    el,
+    plan: JSON.parse(el.dataset.plan!),
+  }));
+
+  for (const { el, plan } of items)
+    el.querySelector<HTMLElement>('.stale')!.hidden =
+      Date.now() - Date.parse(plan.lastChecked) <= 31 * 864e5;
+
+  function update() {
+    const f = new FormData(form);
+    const months = Number(f.get('months'));
+    const modem = f.has('modem');
+    const shown = items
+      .filter(({ plan }) =>
+        plan.downMbps >= Number(f.get('speed')) &&
+        (!modem || plan.modem) &&
+        (!f.has('open') || plan.contractMonths === 0))
+      .map((i) => ({ ...i, cost: total(i.plan, months, modem) }))
+      .sort((a, b) => a.cost - b.cost || a.plan.name.localeCompare(b.plan.name));
+
+    for (const { el, cost } of shown) {
+      el.querySelector('[data-total]')!.textContent = money(cost);
+      el.querySelector('[data-period]')!.textContent = `over ${months} months${modem ? ' with modem' : ''}`;
+    }
+    list.replaceChildren(...shown.map((i) => i.el));
+    list.classList.toggle('year', months === 12);
+    document.querySelector('#count')!.textContent =
+      `${shown.length} ${shown.length === 1 ? 'plan' : 'plans'}, cheapest first`;
+    document.querySelector<HTMLElement>('#none')!.hidden = shown.length > 0;
+  }
+
+  // Filters live in the address, so a comparison can be shared.
+  const query = new URLSearchParams(location.search);
+  for (const field of form.elements) {
+    if (field instanceof HTMLInputElement) field.checked = query.has(field.name);
+    if (field instanceof HTMLSelectElement) {
+      const value = query.get(field.name);
+      field.value = [...field.options].some((o) => o.value === value) ? value! : field.options[0]!.value;
+    }
+  }
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('change', () => {
+    history.replaceState(null, '', '?' + new URLSearchParams(new FormData(form) as any));
+    update();
+  });
+  update();
+</script>

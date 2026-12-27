@@ -1,0 +1,33 @@
+---
+import '@fontsource-variable/schibsted-grotesk';
+import '../styles/site.css';
+import { loadPlans } from '../lib/plans';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const hasSamples = (await loadPlans()).some((p) => p.sample);
+---
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {hasSamples && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {hasSamples && <p class="sample-bar">Test version. The providers and prices here are made up.</p>}
+    <header class="top">
+      <a class="logo" href="/">planpicker.nz</a>
+      <nav><a href="/#plans">Compare</a><a href="/how-we-rank">How we rank</a></nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>planpicker.nz earns nothing from the plans listed here.</p>
+      <p><a href="https://github.com/IAdoreSZA/planpicker.nz/issues">Report a wrong price</a></p>
+    </footer>
+  </body>
+</html>

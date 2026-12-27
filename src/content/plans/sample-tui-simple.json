@@ -1,0 +1,19 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-tui",
+  "name": "Simple Fibre",
+  "connection": "fibre",
+  "downMbps": 300,
+  "upMbps": 100,
+  "dataCapGb": null,
+  "contractMonths": 0,
+  "monthlyPrice": 79,
+  "promo": null,
+  "setupFee": 0,
+  "modem": null,
+  "exitTerms": "No exit fee. Give 30 days notice.",
+  "notes": "You need your own modem.",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}

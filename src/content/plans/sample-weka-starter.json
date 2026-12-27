@@ -1,0 +1,22 @@
+{
+  "sample": true,
+  "category": "broadband",
+  "provider": "sample-weka",
+  "name": "Starter Fibre",
+  "connection": "fibre",
+  "downMbps": 50,
+  "upMbps": 10,
+  "dataCapGb": null,
+  "contractMonths": 0,
+  "monthlyPrice": 65,
+  "promo": null,
+  "setupFee": 49,
+  "modem": {
+    "oneOff": 0,
+    "monthly": 5
+  },
+  "exitTerms": "No exit fee. Give 30 days notice.",
+  "notes": "",
+  "sourceUrl": null,
+  "lastChecked": "2026-12-27"
+}
