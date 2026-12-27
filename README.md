@@ -13,19 +13,22 @@ The current plans are samples with made-up providers and prices.
 - `npm run build` checks every plan file and builds the site into `dist/`
 - `npm run prices` lists plans not checked in the last 30 days
 
-## Add a plan
+## Add or update a plan
 
-1. Add the provider to `src/content/providers/` if it isn't there.
-2. Copy a file in `src/content/plans/` and give it a new name.
-3. Fill it in from the provider's website. Prices are in NZD and include GST.
-4. Set `sample` to `false`, `sourceUrl` to the plan's page and `lastChecked` to today.
+Open `/admin` and choose **Sign In Using Access Token**. Use a fine-grained GitHub token limited to
+this repo, with **Contents: Read and write**. Saving commits straight to `main`, so run `git pull`
+before working on the files locally.
 
-The fields are defined in `src/content.config.ts`. The build fails if one is missing or invalid.
+Add the provider first if it isn't listed. Prices are in NZD and include GST. Change
+**Price last checked** each time you check a plan.
+
+You can also edit the files in `src/content/` by hand.
+
+The fields are defined in `src/content.config.ts`, and the form in `src/lib/admin-config.ts` must match them. The build fails if one is missing or invalid.
 While any sample plan remains, the site shows a test banner and asks search engines not to list it.
 
 ## Still to do
 
-- An easy way to enter plans without logging in to the VPS
 - Real plan data
-- Hosting on the VPS
+- Hosting on the VPS, updating itself only when the GitHub check passes
 - Mobile plans
